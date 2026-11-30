@@ -35,4 +35,16 @@ return [
         ],
     ],
 
+    'neon' => [
+        'database_url' => env('DATABASE_URL'),
+        'database_url_unpooled' => env('DATABASE_URL_UNPOOLED'),
+        'branch' => env('NEON_BRANCH'),
+        'branch_id' => env('NEON_BRANCH_ID'),
+        'auth_base_url' => env('NEON_AUTH_BASE_URL'),
+        'auth_jwks_url' => env('NEON_AUTH_JWKS_URL'),
+        'realtime_url' => env('NEON_REALTIME_URL'),
+        'realtime_secret' => env('NEON_REALTIME_SECRET'),
+        'function_hello_url' => env('NEON_FUNCTION_HELLO_URL', 'https://br-cool-dew-biwi7axg-hello.compute.c-5.ap-southeast-1.aws.neon.tech/'),
+    ],
+
 ];

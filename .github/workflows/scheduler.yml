@@ -1,0 +1,21 @@
+name: YuKurban Keep-Alive and Cron Trigger
+
+on:
+  schedule:
+    # Run every 15 minutes (24/7, within GitHub free 2000 mins)
+    - cron: '*/15 * * * *'
+  workflow_dispatch:
+
+jobs:
+  ping-and-schedule:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ping Application to Prevent Sleep & Run Keep-Alive
+        run: |
+          URL="${{ secrets.APP_URL }}"
+          if [ -n "$URL" ]; then
+            echo "Pinging $URL..."
+            curl -s -f -m 30 "$URL" || true
+          else
+            echo "APP_URL secret is not set, skipping ping."
+          fi

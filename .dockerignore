@@ -1,0 +1,12 @@
+.git
+.github
+node_modules
+tests
+storage/*.key
+.env
+.env.*
+!.env.example
+.phpunit.cache
+.editorconfig
+*.md
+docs
