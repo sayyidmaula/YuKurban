@@ -1,5 +1,7 @@
 {
   "version": 2,
+  "buildCommand": "npm ci && npm run build && composer install --no-dev --optimize-autoloader",
+  "installCommand": "echo 'skip'",
   "regions": ["sin1"],
   "functions": {
     "api/index.php": {
