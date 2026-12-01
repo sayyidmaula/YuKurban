@@ -11,9 +11,11 @@ export default function PublicLayout({ children }) {
             <header className="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-border shadow-sm">
                 <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
                     <Link href="/" className="flex items-center gap-2">
-                        <div className="w-9 h-9 rounded-xl bg-green-600 flex items-center justify-center text-white font-bold text-lg shadow-sm">
-                            YK
-                        </div>
+                        <img
+                            src="/icons/logo.png"
+                            alt="YuKurban"
+                            className="w-9 h-9 rounded-xl object-cover shadow-sm border border-border bg-white"
+                        />
                         <div className="flex flex-col">
                             <span className="font-extrabold text-lg text-green-900 tracking-tight leading-none">
                                 Yu<span className="text-gold-500">Kurban</span>
@@ -150,9 +152,11 @@ export default function PublicLayout({ children }) {
                     <div className="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
                         <div className="md:col-span-2">
                             <div className="flex items-center gap-2 mb-3">
-                                <div className="w-8 h-8 rounded-lg bg-green-600 flex items-center justify-center text-white font-bold text-base">
-                                    YK
-                                </div>
+                                <img
+                                    src="/icons/logo.png"
+                                    alt="YuKurban"
+                                    className="w-8 h-8 rounded-lg object-cover bg-white shadow-sm"
+                                />
                                 <span className="font-extrabold text-xl text-white tracking-tight">
                                     Yu<span className="text-gold-500">Kurban</span>
                                 </span>

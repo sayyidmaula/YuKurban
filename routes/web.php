@@ -19,6 +19,32 @@ use Inertia\Inertia;
 
 /*
 |--------------------------------------------------------------------------
+| PWA Manifest & Service Worker
+|--------------------------------------------------------------------------
+*/
+Route::get('/manifest.webmanifest', function () {
+    $path = public_path('build/manifest.webmanifest');
+    abort_unless(is_file($path), 404);
+
+    return response(file_get_contents($path), 200, [
+        'Content-Type' => 'application/manifest+json; charset=utf-8',
+        'Cache-Control' => 'no-cache',
+    ]);
+})->name('pwa.manifest');
+
+Route::get('/sw.js', function () {
+    $path = public_path('build/sw.js');
+    abort_unless(is_file($path), 404);
+
+    return response(file_get_contents($path), 200, [
+        'Content-Type' => 'application/javascript; charset=utf-8',
+        'Cache-Control' => 'no-cache, no-store, must-revalidate',
+        'Service-Worker-Allowed' => '/',
+    ]);
+})->name('pwa.sw');
+
+/*
+|--------------------------------------------------------------------------
 | Public Routes
 |--------------------------------------------------------------------------
 */

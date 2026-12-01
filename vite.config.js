@@ -11,8 +11,14 @@ export default defineConfig({
         }),
         react(),
         VitePWA({
+            strategies: 'injectManifest',
+            srcDir: 'resources/js',
+            filename: 'sw.js',
             registerType: 'autoUpdate',
+            injectRegister: false,
+            scope: '/',
             manifest: {
+                id: '/',
                 name: 'YuKurban',
                 short_name: 'YuKurban',
                 description: 'Platform Tabungan dan Pembelian Hewan Kurban Amanah & Transparan',
@@ -26,11 +32,13 @@ export default defineConfig({
                         src: '/icons/icon-192x192.png',
                         sizes: '192x192',
                         type: 'image/png',
+                        purpose: 'any',
                     },
                     {
                         src: '/icons/icon-512x512.png',
                         sizes: '512x512',
                         type: 'image/png',
+                        purpose: 'any',
                     },
                     {
                         src: '/icons/icon-maskable-512x512.png',
@@ -40,22 +48,19 @@ export default defineConfig({
                     },
                 ],
             },
-            workbox: {
+            injectManifest: {
+                rollupFormat: 'iife',
                 globPatterns: ['**/*.{js,css,html,ico,png,svg,woff2}'],
-                navigateFallback: '/offline.html',
-                navigateFallbackDenylist: [/^\/admin/, /^\/tagihan\//, /^\/api\//],
-                runtimeCaching: [
-                    {
-                        urlPattern: ({ request }) => request.destination === 'image',
-                        handler: 'StaleWhileRevalidate',
-                        options: {
-                            cacheName: 'images-cache',
-                            expiration: {
-                                maxEntries: 60,
-                                maxAgeSeconds: 30 * 24 * 60 * 60,
-                            },
-                        },
-                    },
+                modifyURLPrefix: {
+                    '': '/build/',
+                },
+                additionalManifestEntries: [
+                    { url: '/offline.html', revision: '2' },
+                    { url: '/favicon.ico', revision: '2' },
+                    { url: '/icons/logo.png', revision: '2' },
+                    { url: '/icons/icon-192x192.png', revision: '2' },
+                    { url: '/icons/icon-512x512.png', revision: '2' },
+                    { url: '/icons/icon-maskable-512x512.png', revision: '2' },
                 ],
             },
         }),

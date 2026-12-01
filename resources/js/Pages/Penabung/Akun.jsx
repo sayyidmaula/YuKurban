@@ -4,7 +4,7 @@ import PenabungLayout from '@/Layouts/PenabungLayout';
 import { User, Phone, Mail, ShieldCheck, Download, LogOut, ChevronRight, HelpCircle, FileText, Smartphone } from 'lucide-react';
 
 export default function Akun({ auth }) {
-    const [installPrompt, setInstallPrompt] = useState(null);
+    const [installPrompt, setInstallPrompt] = useState(() => (typeof window !== 'undefined' ? window.__deferredInstallPrompt : null));
     const [isInstalled, setIsInstalled] = useState(false);
     const [isIos, setIsIos] = useState(false);
 
@@ -19,14 +19,37 @@ export default function Akun({ auth }) {
         const iosDevice = /iphone|ipad|ipod/.test(userAgent);
         setIsIos(iosDevice);
 
+        if (window.__deferredInstallPrompt) {
+            setInstallPrompt(window.__deferredInstallPrompt);
+        }
+
         const handleBeforeInstall = (e) => {
             e.preventDefault();
+            window.__deferredInstallPrompt = e;
             setInstallPrompt(e);
         };
 
-        window.addEventListener('beforeinstallprompt', handleBeforeInstall);
+        const handleCustomPrompt = (e) => {
+            setInstallPrompt(e.detail || window.__deferredInstallPrompt);
+        };
 
-        return () => window.removeEventListener('beforeinstallprompt', handleBeforeInstall);
+        const handleInstalled = () => {
+            setIsInstalled(true);
+            setInstallPrompt(null);
+            window.__deferredInstallPrompt = null;
+        };
+
+        window.addEventListener('beforeinstallprompt', handleBeforeInstall);
+        window.addEventListener('yukurban:installprompt', handleCustomPrompt);
+        window.addEventListener('appinstalled', handleInstalled);
+        window.addEventListener('yukurban:appinstalled', handleInstalled);
+
+        return () => {
+            window.removeEventListener('beforeinstallprompt', handleBeforeInstall);
+            window.removeEventListener('yukurban:installprompt', handleCustomPrompt);
+            window.removeEventListener('appinstalled', handleInstalled);
+            window.removeEventListener('yukurban:appinstalled', handleInstalled);
+        };
     }, []);
 
     const handleInstallClick = async () => {
@@ -36,6 +59,7 @@ export default function Akun({ auth }) {
         if (outcome === 'accepted') {
             setIsInstalled(true);
             setInstallPrompt(null);
+            window.__deferredInstallPrompt = null;
         }
     };
 

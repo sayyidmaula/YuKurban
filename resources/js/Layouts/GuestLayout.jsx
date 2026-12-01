@@ -6,9 +6,11 @@ export default function GuestLayout({ children }) {
             <div className="flex flex-1 flex-col items-center justify-center px-4 py-8 sm:px-6">
                 <div className="mb-6 flex flex-col items-center">
                     <Link href="/" className="flex items-center gap-2.5">
-                        <div className="w-11 h-11 rounded-2xl bg-green-600 flex items-center justify-center text-white font-black text-xl shadow-md">
-                            YK
-                        </div>
+                        <img
+                            src="/icons/logo.png"
+                            alt="YuKurban"
+                            className="w-11 h-11 rounded-2xl object-cover shadow-md border border-border bg-white"
+                        />
                         <div className="flex flex-col">
                             <span className="font-extrabold text-2xl text-green-900 tracking-tight leading-none">
                                 Yu<span className="text-gold-500">Kurban</span>
