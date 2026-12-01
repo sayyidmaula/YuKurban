@@ -7,11 +7,17 @@
         <meta name="apple-mobile-web-app-capable" content="yes">
         <meta name="apple-mobile-web-app-status-bar-style" content="default">
         <link rel="apple-touch-icon" href="/icons/icon-192x192.png">
+        <link rel="icon" type="image/png" href="/icons/icon-192x192.png">
 
         <title inertia>{{ config('app.name', 'YuKurban') }}</title>
 
         <!-- Scripts -->
         @routes
+        <script>
+            // Vercel terminates TLS before the PHP function, so Ziggy can see
+            // the incoming request as HTTP. Keep client-side named routes HTTPS.
+            Ziggy.url = @json(secure_url('/'));
+        </script>
         @viteReactRefresh
         @vite(['resources/js/app.jsx', "resources/js/Pages/{$page['component']}.jsx"])
         @inertiaHead

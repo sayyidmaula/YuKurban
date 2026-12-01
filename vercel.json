@@ -11,24 +11,7 @@
   },
   "routes": [
     {
-      "src": "/build/(.*)",
-      "dest": "/build/$1"
-    },
-    {
-      "src": "/animals/(.*)",
-      "dest": "/animals/$1"
-    },
-    {
-      "src": "/icons/(.*)",
-      "dest": "/icons/$1"
-    },
-    {
-      "src": "/manifest.webmanifest",
-      "dest": "/manifest.webmanifest"
-    },
-    {
-      "src": "/sw.js",
-      "dest": "/sw.js"
+      "handle": "filesystem"
     },
     {
       "src": "/(.*)",
