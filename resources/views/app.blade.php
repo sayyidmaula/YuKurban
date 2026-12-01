@@ -17,6 +17,11 @@
 
         <!-- Scripts -->
         @routes
+        <script>
+            // Vercel terminates TLS before the PHP function, so Ziggy can see
+            // the incoming request as HTTP. Keep client-side named routes HTTPS.
+            Ziggy.url = @json(secure_url('/'));
+        </script>
         @viteReactRefresh
         @vite(['resources/js/app.jsx', "resources/js/Pages/{$page['component']}.jsx"])
         @inertiaHead
